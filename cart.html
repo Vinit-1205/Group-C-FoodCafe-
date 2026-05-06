@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FoodieCafe - Cart</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar">
+  <div class="nav-container">
+    <a href="index.html" class="logo">
+      <i class="ph-fill ph-hamburger"></i> FoodieCafe
+    </a>
+    <div class="nav-links">
+      <a href="index.html"><i class="ph ph-list"></i> Menu</a>
+      <a href="cart.html" class="cart-link active">
+        <i class="ph ph-shopping-cart"></i> Cart
+        <span id="cartCount" class="cart-badge">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main class="container cart-page">
+  <div class="section-title">
+    <h2>Your Cart</h2>
+    <div class="underline"></div>
+  </div>
+
+  <div class="cart-layout">
+    <div class="cart-items">
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="cartTable"></tbody>
+      </table>
+      <div id="emptyCart" class="empty-state" style="display: none;">
+        <i class="ph-duotone ph-shopping-cart"></i>
+        <h3>Your cart is empty</h3>
+        <p>Looks like you haven't added any delicious food yet.</p>
+        <a href="index.html" class="btn btn-primary mt-3">Browse Menu</a>
+      </div>
+    </div>
+    
+    <div class="cart-summary card" id="cartSummary">
+      <h3>Order Summary</h3>
+      <div class="summary-row">
+        <span>Subtotal</span>
+        <span id="subtotal">₹0</span>
+      </div>
+      <div class="summary-row">
+        <span>Taxes & Fees</span>
+        <span>₹50</span>
+      </div>
+      <div class="summary-divider"></div>
+      <div class="summary-row total">
+        <span>Total</span>
+        <span id="total">₹0</span>
+      </div>
+      <button class="btn btn-primary btn-block" onclick="placeOrder()">
+        Place Order <i class="ph-bold ph-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+</main>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast"></div>
+
+<!-- Order Modal -->
+<div class="modal-overlay" id="orderModal">
+  <div class="modal card text-center">
+    <i class="ph-fill ph-check-circle text-success" style="font-size: 4rem; margin-bottom: 1rem;"></i>
+    <h2>Order Placed!</h2>
+    <p>Your delicious food is being prepared and will be with you shortly.</p>
+    <button class="btn btn-primary mt-3" onclick="closeOrderModal()">Continue Exploring</button>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
